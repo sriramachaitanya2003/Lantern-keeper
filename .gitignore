@@ -9,3 +9,7 @@ dist-ssr
 # External local CLI tool repos (compiled assets live in public/models & public/audio)
 earshot/
 sculta/
+
+# Cloudflare Wrangler
+.wrangler
+.dev.vars*
