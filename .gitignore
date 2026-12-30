@@ -5,3 +5,7 @@ node_modules
 dist
 dist-ssr
 *.local
+
+# External local CLI tool repos (compiled assets live in public/models & public/audio)
+earshot/
+sculta/
