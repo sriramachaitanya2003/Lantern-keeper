@@ -1,0 +1,21 @@
+# Sculpted Summit Watchtower Lantern Gallery & Copper Cupola — Z-up
+
+_deck_lip = cyl(2.15, 0.26, segs=16, z0=0) | bevel(top_rim, 0.06, segs=2)
+_rail_ring = torus(1.98, 0.055, segs=16, rings=8) | move(0, 0, 1.02)
+_posts = [cyl(0.045, 0.85, segs=6, at=(1.98 * cos(2 * pi * i / 8), 1.98 * sin(2 * pi * i / 8), 0.62)) for i in range(8)]
+gallery = _deck_lip | add(_rail_ring) | add(_posts) | mat("gallery_iron", color=(0.21, 0.22, 0.26), metallic=0.68, roughness=0.48)
+
+_mullions = [cyl(0.075, 2.25, segs=6, at=(1.22 * cos(2 * pi * i / 6), 1.22 * sin(2 * pi * i / 6), 1.3)) for i in range(6)]
+cage = _mullions | mat("cage_iron", color=(0.16, 0.16, 0.19), metallic=0.78, roughness=0.38)
+
+_dome_profile = [
+  (1.95, 2.38),
+  (1.52, 2.75),
+  (1.06, 3.22),
+  (0.55, 3.68),
+  (0.18, 3.98),
+  (0.06, 4.32)
+]
+_dome = revolve(_dome_profile, segs=16)
+_finial = sphere(0.14, segs=12, rings=8) | move(0, 0, 4.44)
+cupola = _dome | add(_finial) | smooth(angle=45) | mat("patina_copper", color=(0.24, 0.42, 0.42), metallic=0.62, roughness=0.42)

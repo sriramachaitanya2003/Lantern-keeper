@@ -1,0 +1,21 @@
+# Sculpted Bronze Temple Bell (Bonsho) — Z-up, exported to Y-up GLB
+
+_bell_profile = [
+  (0.56, 0.00),
+  (0.53, 0.06),
+  (0.50, 0.16),
+  (0.47, 0.34),
+  (0.44, 0.56),
+  (0.40, 0.78),
+  (0.32, 0.96),
+  (0.18, 1.06),
+  (0.06, 1.10)
+]
+
+_bell = revolve(_bell_profile, segs=24) | shell(0.055, open_top=false)
+_band_low = torus(0.485, 0.022, segs=24, rings=10) | move(0, 0, 0.24)
+_band_mid = torus(0.425, 0.018, segs=24, rings=10) | move(0, 0, 0.62)
+_loop = arc_tube(center=(0, 0, 1.08), rx=0.14, rz=0.22, start=-85, end=85, r=0.042, segs=18)
+
+bell_body = _bell | add(_band_low) | add(_band_mid) | add(_loop) | smooth(angle=45) | mat("bronze", color=(0.66, 0.50, 0.27), metallic=0.84, roughness=0.34)
+clapper = sphere(0.095, segs=14, rings=10) | move(0, 0, 0.08) | mat("aged_brass", color=(0.76, 0.60, 0.30), metallic=0.88, roughness=0.28)

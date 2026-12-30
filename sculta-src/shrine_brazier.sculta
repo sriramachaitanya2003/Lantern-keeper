@@ -1,0 +1,23 @@
+# Sculpted Forged-Iron Shrine Brazier on Beveled Stone Pedestal — Z-up
+
+_ped_base = cyl(0.72, 0.18, segs=6, z0=0) | bevel(top_rim, 0.04, segs=2)
+_ped_shaft = cyl(0.52, 0.68, segs=6, z0=0.16) | bevel(vertical, 0.04, segs=1)
+_ped_cap = cyl(0.68, 0.14, segs=6, z0=0.82) | bevel(all, 0.03, segs=1)
+pedestal = _ped_base | add(_ped_shaft) | add(_ped_cap) | mat("granite", color=(0.36, 0.39, 0.44), metallic=0.05, roughness=0.88)
+
+_bowl_profile = [
+  (0.00, 0.00),
+  (0.26, 0.00),
+  (0.48, 0.11),
+  (0.68, 0.25),
+  (0.80, 0.42),
+  (0.84, 0.50),
+  (0.74, 0.50),
+  (0.62, 0.36),
+  (0.40, 0.22),
+  (0.00, 0.16)
+]
+_bowl = revolve(_bowl_profile, segs=16) | move(0, 0, 0.94)
+_rim = torus(0.79, 0.045, segs=16, rings=8) | move(0, 0, 1.44)
+_legs = [box(0.09, 0.12, 0.36, at=(0.56 * cos(2 * pi * i / 3), 0.56 * sin(2 * pi * i / 3), 1.06), rot=(0, 0.38, 2 * pi * i / 3)) for i in range(3)]
+iron_bowl = _bowl | add(_rim) | add(_legs) | smooth(angle=40) | mat("forged_iron", color=(0.18, 0.17, 0.19), metallic=0.72, roughness=0.46)
